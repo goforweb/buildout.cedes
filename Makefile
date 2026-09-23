@@ -3,17 +3,19 @@
 
 test_suite:=testmc
 
+plone = 6.1
+
 args = $(filter-out $@,$(MAKECMDGOALS))
 
 all: run
 
 .PHONY: bootstrap
 bootstrap:  ## Creates virtualenv and installs requirements.txt
-	virtualenv .
+	/srv/python3124/bin/virtualenv .
 	make install-requirements
 
 install-requirements:
-	bin/python bin/pip install -r requirements.txt
+	bin/python bin/pip install -r "https://dist.plone.org/release/$(plone)-latest/requirements.txt"
 
 .PHONY: buildout
 buildout:  ## Runs bootstrap if needed and builds the buildout
