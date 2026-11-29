@@ -1,9 +1,7 @@
 #!/usr/bin/make
 #
 
-test_suite:=testmc
-
-plone = 6.1
+plone = 6.2
 
 args = $(filter-out $@,$(MAKECMDGOALS))
 
@@ -11,7 +9,7 @@ all: run
 
 .PHONY: bootstrap
 bootstrap:  ## Creates virtualenv and installs requirements.txt
-	/srv/python3124/bin/virtualenv .
+	/srv/python31214/bin/virtualenv .
 	make install-requirements
 
 install-requirements:
