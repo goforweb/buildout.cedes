@@ -17,10 +17,10 @@ admin-user = admin
 admin-password = admin
 
 zserver-threads = 4
-# number of objects, by thread
-zodb-cache-size = 500
-# bytes, or with a unit (800MB)
-zeo-client-cache-size = 50000
+# number of objects, by thread: 30000 take about 160MB of memory when the cache is full
+zodb-cache-size = 30000
+# file on disk, by instance: always give a unit, a number alone is bytes
+zeo-client-cache-size = 128MB
 
 # import of articles from belga.press, the values of CeDES are in the README of cedes.core
 # except the secret, given by Belga
