@@ -1,7 +1,8 @@
 #!/usr/bin/make
 #
 
-plone = 6.2
+# same version as in base.cfg
+plone = 6.2.3
 
 args = $(filter-out $@,$(MAKECMDGOALS))
 
@@ -13,10 +14,13 @@ bootstrap:  ## Creates virtualenv and installs requirements.txt
 	make install-requirements
 
 install-requirements:
-	bin/python bin/pip install -r "https://dist.plone.org/release/$(plone)-latest/requirements.txt"
+	bin/python bin/pip install -r "https://dist.plone.org/release/$(plone)/requirements.txt"
+
+port.cfg:  ## Creates the file of the variables, to adapt
+	install -m 600 port.cfg.example port.cfg
 
 .PHONY: buildout
-buildout:  ## Runs bootstrap if needed and builds the buildout
+buildout: port.cfg  ## Runs bootstrap if needed and builds the buildout
 	echo "Starting Buildout on $(shell date)"
 	rm -f .installed.cfg
 	if ! test -f bin/buildout;then make bootstrap; else make install-requirements;fi

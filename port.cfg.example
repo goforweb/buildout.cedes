@@ -1,0 +1,31 @@
+# Every variable that depends on the computer or on the server.
+# "make" copies this file to port.cfg, only change port.cfg: it contains passwords and is ignored
+# by git, this repository is public. A variable added here must be added to existing port.cfg.
+[port]
+zeo = 8101
+instance1-http = 8080
+# prod.cfg
+instance2-http = 8081
+instance3-http = 8082
+instance4-http = 8083
+instance-debug-http = 8089
+
+# id of the Plone site
+plone-path = sitecedes
+# Zope user created with a new database, it does not change an existing one
+admin-user = admin
+admin-password = admin
+
+zserver-threads = 4
+# number of objects, by thread
+zodb-cache-size = 500
+# bytes, or with a unit (800MB)
+zeo-client-cache-size = 50000
+
+# import of articles from belga.press, the values of CeDES are in the README of cedes.core
+# except the secret, given by Belga
+belgapress-auth-url = https://sso.ssl.belga.be/auth/realms/belga/protocol/openid-connect/token
+belgapress-api-url = https://capi.belga.press/belgapress/api
+belgapress-auth-client-id =
+belgapress-auth-client-secret =
+belgapress-api-user-id =
